@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu Pembayaran - E-Wallet</title>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f7f7f7;
+        margin: 0;
+        padding: 40px;
+        text-decoration: none;
+      }
+
+      .payment-container {
+        max-width: 500px;
+        margin: auto;
+        margin-bottom: 2rem;
+        background: #f6e6cb;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .payment-container h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-top: 15px;
+        color: black;
+        font-weight: 500;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-sizing: border-box;
+      }
+
+      a {
+        color: white;
+        text-decoration: none;
+      }
+
+      button {
+        width: 100%;
+        text-decoration: none;
+        margin-top: 25px;
+        padding: 12px;
+        background-color: #6c4e31;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        align-items: center;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #6c4e31;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="payment-container">
+      <h2>Menu Pembayaran</h2>
+      <form>
+        <label for="name">Nama Lengkap</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="phone">Nomor HP</label>
+        <input type="tel" id="phone" name="phone" required />
+
+        <label for="wallet">Metode E-Wallet</label>
+        <select id="wallet" name="wallet" required>
+          <option value="">-- Pilih E-Wallet --</option>
+          <option value="ovo">OVO</option>
+          <option value="gopay">GoPay</option>
+          <option value="dana">Dana</option>
+          <option value="shopeepay">ShopeePay</option>
+        </select>
+
+        <label for="wallet-number">Nomor E-Wallet</label>
+        <input type="tel" id="wallet-number" name="wallet-number" required />
+
+        <button>
+          <a class="button" href="payment2.html">Bayar Sekarang</a>
+        </button>
+      </form>
+    </div>
+  </body>
+</html>

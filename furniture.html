@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE-edge" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Furnicture Libary</title>
+    <link rel="stylesheet" href="furniture.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <script src="src/app.js"></script>
+  </head>
+
+  <nav class="navbar" x-data>
+    <img src="img/Group 6.png" class="logo" />
+
+    <div class="navbar-nav">
+      <a href="index.html">Home</a>
+      <a href="index.html">Product</a>
+      <a href="index.html">About</a>
+      <a href="index.html">Contact</a>
+    </div>
+
+    <div class="navbar-extra">
+      <a href="#" id="search-button"><i data-feather="search"></i></a>
+      <a href="#" id="cart-button"
+        ><i data-feather="shopping-cart"></i>
+        <span
+          class="quantity-badge"
+          x-show="$store.cart.quantity"
+          x-text="$store.cart.quantity"
+        ></span>
+      </a>
+    </div>
+
+    <!-- Search Form Start -->
+    <div class="search-form">
+      <input type="search" id="search-box" placeholder="search here..." />
+    </div>
+    <!-- Search Form End -->
+
+    <!-- Shopping START -->
+    <div class="shopping-cart">
+      <template x-for="(item, index) in $store.cart.items" x-keys="index">
+        <div class="cart-item">
+          <img :src="`img/${item.img}`" :alt="item.name" />
+          <div class="item-detail">
+            <h3 x-text="item.name"></h3>
+            <div class="item-price">
+              <span x-text="rupiah(item.price)"></span>
+              <button id="remove">&minus;</button>
+              <span x-text="item.quantity"></span>
+              <button id="add">&plus;</button>&equals;
+              <span x-text="rupiah(item.total)"></span>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+    <!-- Shopping END -->
+  </nav>
+
+  <body>
+    <div class="container">
+      <div class="product">
+        <div class="gallery">
+          <img src="img/product1.png" id="productImg" />
+        </div>
+        <div class="details">
+          <h1>Grey Lazy Sofa</h1>
+          <br />
+          <h2>IDR 350.000</h2>
+          <br />
+          <p>
+            Grey Lazy Sofa adalah sofa santai serbaguna dengan desain minimalis
+            modern. Dibalut kain abu-abu elegan, sofa ini menghadirkan
+            kenyamanan ekstra berkat bantalan empuk dan sandaran fleksibel.
+            Cocok untuk bersantai di ruang tamu, kamar tidur, hingga ruang
+            kerja, Grey Lazy Sofa siap menemani waktu istirahat Anda dengan gaya
+            dan kepraktisan.
+          </p>
+          <form action="payment.html">
+              <button >Buy Now</button></a>
+              <button>Add To Cart</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container-1">
+        <div class="row">
+            <div class="footer-col">
+                <h4>company</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html">Product</a></li>
+                    <li><a href="index.html">About</a></li>
+                    <li><a href="index.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>get help</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">shipping</a></li>
+                    <li><a href="#">returns</a></li>
+                    <li><a href="#">order status</a></li>
+                    <li><a href="#">payment options</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>online shop</h4>
+                <ul>
+                    <li><a href="product.html">chair</a></li>
+                    <li><a href="product.html">bed</a></li>
+                    <li><a href="product.html">table</a></li>
+                    <li><a href="product.html">decoration</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>follow us</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/furniture.library_/profilecard/?igsh=MThqMHppdWU0cGdqMA=="><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/furniture.library_/profilecard/?igsh=MThqMHppdWU0cGdqMA=="><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/furniture.library_/profilecard/?igsh=MThqMHppdWU0cGdqMA=="><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.instagram.com/furniture.library_/profilecard/?igsh=MThqMHppdWU0cGdqMA=="><i class="fab fa-linkendin-in"></i></a>
+                  </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </footer>
+
+    <script>
+      let productImg = document.getElementById("productImg");
+      let btn = document.getElementsByClassName("btn");
+
+      btn[0].onclick = function () {
+        productImg.src = "product1.png";
+
+        for (bt of btn) {
+          bt.classList.remove("active");
+        }
+        this.classList.add("active");
+      };
+      btn[1].onclick = function () {
+        productImg.src = "product1.png";
+        for (bt of btn) {
+          bt.classList.remove("active");
+        }
+        this.classList.add("active");
+      };
+      btn[2].onclick = function () {
+        productImg.src = "product1.png";
+        for (bt of btn) {
+          bt.classList.remove("active");
+        }
+        this.classList.add("active");
+      };
+    </script>
+
+    <script>
+      feather.replace();
+    </script>
+
+    <script src="home.js"></script>
+  </body>
+</html>

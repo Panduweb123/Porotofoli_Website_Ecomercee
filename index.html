@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE-edge" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Furnicture Libary</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="src/app.js"></script>
+  </head>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+    </style>
+ <style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+  </style>
+  
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  
+  <nav class="navbar" x-data>
+    <img src="img/Group 6.png" class="logo">
+
+    <div class="navbar-nav">
+      <a href="#">Home</a>
+      <a href="#flash-sale">Product</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="navbar-extra">
+      <a href="#" id="search-button"><i data-feather="search"></i></a>
+      <a href="#" id="cart-button"><i data-feather="shopping-cart"></i>
+       <span class="quantity-badge" x-show="$store.cart.quantity" x-text="$store.cart.quantity"></span>
+      </a>
+    </div>
+
+    <!-- Search Form Start -->
+     <div class="search-form">
+      <input type="search" id="search-box" placeholder="search here..." >
+     </div>
+    <!-- Search Form End -->
+
+    <!-- Shopping START -->
+     <div class="shopping-cart">
+      <template x-for="(item, index) in $store.cart.items" x-keys="index">
+      <div class="cart-item">
+        <img :src="`img/${item.img}`" :alt="item.name">
+        <div class="item-detail">
+          <h3 x-text="item.name"></h3>
+          <div class="item-price">
+            <span x-text="rupiah(item.price)"></span>
+            <button id="remove" @click="$store.cart.remove(item.id)">&minus;</button>
+            <span x-text="item.quantity"></span>
+            <button id="add" @click="$store.cart.add(item)">&plus;</button>&equals;
+            <span x-text="rupiah(item.total)"></span>
+          </div>
+        </div>
+      </div>
+      </template>
+      <h4 x-show="!$store.cart.items.length" style="margin-top: 1rem">Cart Is Empty</h4>
+      <h4 x-show="$store.cart.items.length"> Total :<span x-text="rupiah($store.cart.total)"></span></h4>
+
+      <div class="checkout-btn" x-show="$store.cart.items.length">
+
+        <form action="payment.html" id="form-checkout">
+        <button class="checkout-button" type="submit" id="checkout-button">Checkout</button>
+        </form>
+      </div>
+
+     </div>
+    <!-- Shopping END -->
+  </nav>
+
+  <body>
+    <section class="banner">
+    <div class="slider">
+    <div class="slides">
+      <!-- Image 1 -->
+      <div class="slide">
+        <img src="img/Property 1=Diskon cuk 1.png" alt="Image 1">
+      </div>
+      <!-- Image 2 -->
+      <div class="slide">
+        <img src="img/Property 1=sale 1.png" alt="Image 2">
+      </div>
+    </div>
+    </div>
+    </section>
+    
+
+    <section class="flash-sale" id="flash-sale" x-data="product">
+
+      <h1 class="heading"><span>Flash Sale</span></h1>
+
+      <div class="pro-container">
+        <template x-for="(item, index) in items" x-key="index">
+
+        <div class="pro" id="product1">
+          <a href="furniture.html"><img :src="`img/${item.img}`" :alt="item.name"></a>
+          <div class="des">
+            <h3 x-text="item.name"></h3>
+            <h4 x-text="rupiah(item.price)"></h4>
+          </div>
+          <a href="#" @click.prevent="$store.cart.add(item)" class="cart">
+            <svg
+            width="24"
+             height="24"
+            fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+              stroke-linecap="round"
+             stroke-linejoin="round">
+  <use href="img/feather-sprite.svg#shopping-cart" />
+</svg>
+          </i></a>
+        </div>
+        </template>
+      </div>
+
+  </section>
+
+
+  <section class="recommendation" id="recommendation">
+    <h1 class="heading"><span>Product</span></h1>
+
+    <div class="box-container">
+      <div class="box">
+        <img src="img/chair (1).png" alt="" />
+        <h3>chair</h3>
+        <a href="product.html" class="btn">Shop now</a>
+      </div>
+
+      <div class="box">
+        <img src="img/side-table (1).png" alt="" />
+        <h3>Table</h3>
+        <a href="product.html" class="btn">Shop now</a>
+      </div>
+
+      <div class="box">
+        <img src="img/double-bed (1).png" alt="" />
+        <h3>Bed</h3>
+        <a href="product.html" class="btn">Shop now</a>
+      </div>
+
+      <div class="box">
+        <img src="img/table-lamp (1).png" alt="" />
+        <h3>Decoration</h3>
+        <a href="product.html" class="btn">Shop now</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="new-arrival" id="new-arrival">
+  <h1 class="heading"><span>New Arrival</span></h1>
+  <div class="pro-container">
+    <div class="pro" data-name="p-1">
+      <img src="img/product1.png">
+      <div class="des">
+        <h5>Grey Lazy Sofa</h5>
+        <h4>IDR 350.000</h4>
+      </div>
+      <a href="#" class="cart"><i data-feather="shopping-cart"></i></a>
+    </div>
+
+    <div class="pro" data-name="p-1">
+      <img src="img/product1.png">
+      <div class="des">
+        <h5>Grey Lazy Sofa</h5>
+        <h4>IDR 350.000</h4>
+      </div>
+      <a href="#" class="cart"><i data-feather="shopping-cart"></i></a>
+    </div>
+
+    <div class="pro" data-name="p-1">
+      <img src="img/product1.png">
+      <div class="des">
+        <h5>Grey Lazy Sofa</h5>
+        <h4>IDR 350.000</h4>
+      </div>
+      <a href="#" class="cart"><i data-feather="shopping-cart"></i></a>
+    </div>
+
+    <div class="pro" data-name="p-1">
+      <img src="img/product1.png">
+      <div class="des">
+        <h5>Grey Lazy Sofa</h5>
+        <h4>IDR 350.000</h4>
+      </div>
+      <a href="#" class="cart"><i data-feather="shopping-cart"></i></a>
+    </div>
+  </div>
+
+  </section>
+
+  <section class="about" id="about">
+        <h1 class="heading"><span>About</span></h1>
+
+        <div class="about-section">
+    <p>
+      Furniture Library adalah platform e-commerce yang menyediakan beragam koleksi furnitur berkualitas tinggi untuk rumah, kantor, maupun ruang publik. Kami menghadirkan kombinasi desain modern dan klasik yang fungsional serta estetis. Dengan sistem belanja online yang mudah dan aman, kami siap menjadi solusi terbaik untuk kebutuhan furnitur Anda dan keluarga.
+    </p>
+        </div>
+     
+  </section>
+
+  <section class="contact" id="contact">
+
+    <h1 class="heading"><span>Massage</span></h1>
+
+    <div class="row1">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126748.56347862248!2d107.57311709235512!3d-6.903444341687889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e6398252477f%3A0x146a1f93d3e815b2!2sBandung%2C%20Bandung%20City%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1672408575523!5m2!1sen!2sid"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="map"></iframe>
+
+      <form action="">
+        <div class="input-group">
+          <i data-feather="user"></i>
+          <input type="text" placeholder="nama">
+        </div>
+        <div class="input-group">
+          <i data-feather="mail"></i>
+          <input type="text" placeholder="email">
+        </div>
+        <div class="input-group">
+          <i data-feather="phone"></i>
+          <input type="text" placeholder="no hp">
+        </div>
+        <button type="submit" class="btn">kirim pesan</button>
+      </form>
+
+    </div>
+  </section>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+          <div class="footer-col">
+              <h4>company</h4>
+              <ul>
+                  <li><a href="home.html">Home</a></li>
+                  <li><a href="product.html">Product</a></li>
+                  <li><a href="about.html">About</a></li>
+                  <li><a href="contact.html">Contact</a></li>
+              </ul>
+          </div>
+          <div class="footer-col">
+              <h4>get help</h4>
+              <ul>
+                  <li><a href="#">FAQ</a></li>
+                  <li><a href="#">shipping</a></li>
+                  <li><a href="#">returns</a></li>
+                  <li><a href="#">order status</a></li>
+                  <li><a href="#">payment options</a></li>
+              </ul>
+          </div>
+          <div class="footer-col">
+              <h4>online shop</h4>
+              <ul>
+                  <li><a href="product.html">chair</a></li>
+                  <li><a href="product.html">bed</a></li>
+                  <li><a href="product.html">table</a></li>
+                  <li><a href="product.html">decoration</a></li>
+              </ul>
+          </div>
+          <div class="footer-col">
+              <h4>follow us</h4>
+              <div class="social-links">
+                  <a href="https://www.instagram.com/furniture.library_/profilecard/?igsh=MThqMHppdWU0cGdqMA=="><i class="fab fa-facebook-f"></i></a>
+                  <a href="https://www.instagram.com/furniture.library_/profilecard/?igsh=MThqMHppdWU0cGdqMA=="><i class="fab fa-twitter"></i></a>
+                  <a href="https://www.instagram.com/furniture.library_/profilecard/?igsh=MThqMHppdWU0cGdqMA=="><i class="fab fa-instagram"></i></a>
+                  <a href="https://www.instagram.com/furniture.library_/profilecard/?igsh=MThqMHppdWU0cGdqMA=="><i class="fab fa-linkendin-in"></i></a>
+                </div>
+              </div>
+          </div>
+      </div>
+  </div>
+  </footer>
+
+  </body>
+    
+    <script>
+      feather.replace();
+    </script> 
+    
+    <script src="js/home.js"></script>
+</html>
